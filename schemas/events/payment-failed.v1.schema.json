@@ -1,4 +1,57 @@
+
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Payment Failed Event v1"
+  "$id": "https://premortem-demo.local/schemas/events/payment-failed.v1.schema.json",
+  "title": "PaymentFailedEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "const": "PaymentFailed"
+    },
+    "event_version": {
+      "const": "1.0.0"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "payment_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "order_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "failure_code": {
+          "type": "string"
+        },
+        "failure_reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "payment_id",
+        "order_id",
+        "failure_code",
+        "failure_reason"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "payload"
+  ]
 }

@@ -1,4 +1,57 @@
+
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Payment Completed Event v1"
+  "$id": "https://premortem-demo.local/schemas/events/payment-completed.v1.schema.json",
+  "title": "PaymentCompletedEvent",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "event_type": {
+      "const": "PaymentCompleted"
+    },
+    "event_version": {
+      "const": "1.0.0"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "payment_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "order_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "amount": {
+          "$ref": "../common/money.schema.json"
+        },
+        "transaction_reference": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "payment_id",
+        "order_id",
+        "amount",
+        "transaction_reference"
+      ]
+    }
+  },
+  "required": [
+    "event_id",
+    "event_type",
+    "event_version",
+    "occurred_at",
+    "payload"
+  ]
 }

@@ -1,4 +1,62 @@
+
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Inventory Reservation"
+  "$id": "https://premortem-demo.local/schemas/inventory/inventory-reservation.schema.json",
+  "title": "InventoryReservation",
+  "description": "Represents inventory reserved for an order.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "reservation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "order_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": ["product_id", "quantity"]
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "RESERVED",
+        "REJECTED",
+        "RELEASED",
+        "FULFILLED"
+      ]
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "reservation_id",
+    "order_id",
+    "items",
+    "status",
+    "created_at"
+  ]
 }

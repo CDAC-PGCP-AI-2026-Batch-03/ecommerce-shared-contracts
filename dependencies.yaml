@@ -1,1 +1,58 @@
-# Shared schema dependencies can be listed here as they are established.
+
+repository:
+  name: ecommerce-shared-contracts
+  version: 1.0.0
+  description: Shared schemas and event contracts for the e-commerce platform
+
+language_independent: true
+
+provides:
+  common_schemas:
+    - schemas/common/money.schema.json
+    - schemas/common/address.schema.json
+
+  domain_schemas:
+    - schemas/orders/order.schema.json
+    - schemas/payments/payment.schema.json
+    - schemas/inventory/inventory-reservation.schema.json
+
+  events:
+    - OrderCreated
+    - PaymentCompleted
+    - PaymentFailed
+    - InventoryReserved
+
+consumed_by:
+  - repository: ecommerce-order-service
+    contracts:
+      - Order
+      - Money
+      - Address
+      - OrderCreated
+      - InventoryReserved
+      - PaymentCompleted
+      - PaymentFailed
+
+  - repository: ecommerce-payment-service
+    contracts:
+      - Payment
+      - Money
+      - PaymentCompleted
+      - PaymentFailed
+
+  - repository: ecommerce-inventory-service
+    contracts:
+      - InventoryReservation
+      - InventoryReserved
+
+  - repository: ecommerce-notification-service
+    contracts:
+      - OrderCreated
+      - PaymentCompleted
+      - PaymentFailed
+
+  - repository: ecommerce-api-gateway
+    contracts:
+      - Order
+      - Payment
+      - InventoryReservation

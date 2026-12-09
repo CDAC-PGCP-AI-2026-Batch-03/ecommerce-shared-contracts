@@ -1,4 +1,22 @@
+
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Money"
+  "$id": "https://premortem-demo.local/schemas/common/money.schema.json",
+  "title": "Money",
+  "description": "Represents a monetary amount in a specific currency.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "amount": {
+      "type": "number",
+      "minimum": 0,
+      "multipleOf": 0.01
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "examples": ["INR", "USD"]
+    }
+  },
+  "required": ["amount", "currency"]
 }

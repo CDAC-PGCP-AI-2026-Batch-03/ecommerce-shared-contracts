@@ -1,0 +1,21 @@
+
+{
+  "event_id": "550e8400-e29b-41d4-a716-446655440000",
+  "event_type": "OrderCreated",
+  "event_version": "1.0.0",
+  "occurred_at": "2026-12-09T10:00:00Z",
+  "payload": {
+    "order_id": "550e8400-e29b-41d4-a716-446655440001",
+    "customer_id": "550e8400-e29b-41d4-a716-446655440002",
+    "total_amount": {
+      "amount": 2499.00,
+      "currency": "INR"
+    },
+    "items": [
+      {
+        "product_id": "550e8400-e29b-41d4-a716-446655440003",
+        "quantity": 2
+      }
+    ]
+  }
+}

@@ -1,12 +1,46 @@
-# ecommerce-shared-contracts
 
-Shared JSON Schema contracts for ecommerce services.
+# E-Commerce Shared Contracts
 
-## Repository layout
+Shared data models, API schemas and event contracts
+for the PreMortem-AI e-commerce demo ecosystem.
 
-- `schemas/` contains common, domain, and event schemas.
-- `docs/` describes the contract architecture and versioning approach.
-- `examples/` is reserved for sample payloads.
+## Purpose
 
-The schema files currently establish the repository structure and are
-placeholders; domain-specific validation rules have not yet been defined.
+This repository acts as the central contract registry
+for interconnected microservices.
+
+## Repository Structure
+
+- schemas/common: Reusable data structures.
+- schemas/orders: Order domain schemas.
+- schemas/payments: Payment domain schemas.
+- schemas/inventory: Inventory domain schemas.
+- schemas/events: Asynchronous event schemas.
+- docs: Architecture and versioning documentation.
+- examples: Sample contract payloads.
+
+## Consumers
+
+- ecommerce-api-gateway
+- ecommerce-order-service
+- ecommerce-inventory-service
+- ecommerce-payment-service
+- ecommerce-notification-service
+
+## Technology
+
+- JSON Schema Draft 2020-12
+- YAML dependency metadata
+- Semantic Versioning
+
+## Version
+
+Current baseline: v1.0.0
+
+## Important
+
+Changes to this repository may impact multiple
+dependent microservices.
+
+Review downstream consumers before merging
+breaking contract modifications.

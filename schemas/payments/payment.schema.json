@@ -1,4 +1,61 @@
+
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Payment"
+  "$id": "https://premortem-demo.local/schemas/payments/payment.schema.json",
+  "title": "Payment",
+  "description": "Represents a payment transaction associated with an order.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "payment_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "order_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "customer_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "amount": {
+      "$ref": "../common/money.schema.json"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "CARD",
+        "UPI",
+        "NET_BANKING",
+        "WALLET"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "INITIATED",
+        "PROCESSING",
+        "COMPLETED",
+        "FAILED",
+        "REFUNDED"
+      ]
+    },
+    "transaction_reference": {
+      "type": ["string", "null"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "payment_id",
+    "order_id",
+    "customer_id",
+    "amount",
+    "payment_method",
+    "status",
+    "created_at"
+  ]
 }
